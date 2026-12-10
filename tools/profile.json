@@ -1,69 +1,174 @@
 {
-  "_about": "Everything the profile README shows. Edit this, then run: node tools/build.mjs",
+  "_about": "Everything the profile README shows. Stars, downloads and languages are fetched from GitHub at build time. Colours and icons are the site's own: colours blue, magenta, green, cyan, purple, yellow, orange, red, grey; icons plug, image, wrench, post, pad, flask. Sizes: L large, W wide. Edit this, then run: node tools/build.mjs",
   "username": "java-lucas",
-  "lead": "I make mc plugins n packs.",
-  "rest": "Paper plugins for PvP servers, PvP tools for Windows, and things that run on the GPU.",
+  "hide": [
+    "cudalol",
+    "Tierlist-bot"
+  ],
+  "lead": "i make mc plugins n packs.",
+  "rest": "paper plugins, a br server and its pack. plus some windows stuff in rust n c++ when im bored of java.",
+  "tip": {
+    "icon": "pad",
+    "color": "orange",
+    "text": "d-smp.vip is up. squad br on java 1.21.11, hop on."
+  },
+  "act": "ip: d-smp.vip",
   "links": [
-    { "label": "All repositories", "href": "https://github.com/{u}?tab=repositories&type=source" }
+    {
+      "label": "d-smp.vip",
+      "href": "https://d-smp.vip"
+    },
+    {
+      "label": "tiktok @captaincudamc",
+      "href": "https://www.tiktok.com/@captaincudamc"
+    },
+    {
+      "label": "all repos",
+      "href": "https://github.com/{u}?tab=repositories&type=source"
+    }
   ],
   "sections": [
     {
-      "id": "plugins",
-      "title": "Plugins",
-      "line": "Paper 1.21.11 plugins for PvP and SMP servers.",
-      "color": "#ff8a3d",
-      "icon": "block",
-      "items": [
-        {
-          "id": "zeroweapons",
-          "name": "ZeroWeapons",
-          "repo": "ZeroWeapons",
-          "short": "Custom swords, axes and bows with abilities.",
-          "lang": "Java",
-          "preview": "art:weapon"
-        },
-        {
-          "id": "d-smp",
-          "name": "d-smp",
-          "repo": "d-smp",
-          "short": "Team battle royale core: shrinking zone, kits, bot.",
-          "lang": "Java",
-          "preview": "art:zone"
-        }
+      "id": "mc",
+      "title": "minecraft",
+      "line": "paper 1.21.11 plugins, a br server and the pack that goes with it.",
+      "note": "plugins, a br server and its pack.",
+      "color": "orange",
+      "icon": "pad",
+      "bento": [
+        [
+          "d-smp",
+          "L"
+        ],
+        [
+          "zeroweapons",
+          "W"
+        ],
+        [
+          "prismffa-pack",
+          "W"
+        ]
       ]
     },
     {
-      "id": "apps",
-      "title": "Apps",
-      "line": "Desktop tools for Windows.",
-      "color": "#4aa8ff",
-      "icon": "window",
-      "items": [
-        {
-          "id": "vanilla-macros",
-          "name": "vanilla-macros",
-          "repo": "vanilla-macros",
-          "short": "Minecraft PvP macro app with a modern UI.",
-          "lang": "C++",
-          "preview": "shots/vanilla-macros.png"
-        },
-        {
-          "id": "glaze",
-          "name": "glaze",
-          "repo": "glaze",
-          "short": "Screen recorder in Rust, liquid-glass UI, GPU encoding.",
-          "lang": "Rust",
-          "preview": "art:glass"
-        }
+      "id": "tools",
+      "title": "windows stuff",
+      "line": "a clipping tool in rust and a pvp macro app in c++.",
+      "note": "a clipper in rust, macros in c++.",
+      "color": "blue",
+      "icon": "wrench",
+      "bento": [
+        [
+          "glaze",
+          "W"
+        ],
+        [
+          "vanilla-macros",
+          "W"
+        ]
       ]
     }
   ],
+  "items": {
+    "d-smp": {
+      "name": "d-smp",
+      "repo": "d-smp",
+      "live": "https://d-smp.vip",
+      "short": "squad br for java.",
+      "line": "the core behind d-smp.vip. ghast drop, glide in, loot fast, last squad standing before the zone eats you.",
+      "preview": "shots/dsmp-site.png"
+    },
+    "zeroweapons": {
+      "name": "ZeroWeapons",
+      "repo": "ZeroWeapons",
+      "short": "11 weapons, all with abilities.",
+      "line": "custom swords, axes n bows for paper 1.21.11. every ability got its own particles and display entities.",
+      "preview": "art:roster"
+    },
+    "prismffa-pack": {
+      "name": "prismffa-pack",
+      "repo": "prismffa-pack",
+      "short": "the prismffa pack.",
+      "line": "gets built with every plugin update and auto-downloads when you join.",
+      "lang": "Resource pack",
+      "preview": "art:pack"
+    },
+    "glaze": {
+      "name": "glaze",
+      "repo": "glaze",
+      "short": "clipping but its liquid glass.",
+      "line": "native windows recorder in rust. replay buffer up to 240fps, per-app audio, motion blur, tiktok export n trimming.",
+      "preview": "shots/glaze-glaze.webp"
+    },
+    "vanilla-macros": {
+      "name": "vanilla-macros",
+      "repo": "vanilla-macros",
+      "short": "pvp macros, one exe.",
+      "line": "crystal, anchor, mace n cart macros with a clean ui. fork of goldenmacro by c4xy.",
+      "preview": "shots/vanilla-macros.png"
+    }
+  },
+  "roster": [
+    [
+      "Dash Sword",
+      "#b18cff"
+    ],
+    [
+      "Vortex Sword",
+      "#8a5cff"
+    ],
+    [
+      "Nullblade",
+      "#a0a6b4"
+    ],
+    [
+      "Overdrive",
+      "#3fd8ff"
+    ],
+    [
+      "Dreadcleaver",
+      "#ff5a4f"
+    ],
+    [
+      "Lifesteal Axe",
+      "#e0344a"
+    ],
+    [
+      "Splitshot",
+      "#ff7ac8"
+    ],
+    [
+      "Curve Shot",
+      "#ffb347"
+    ]
+  ],
   "langColors": {
-    "Java": "#e0913a",
-    "C++": "#f34b7d",
-    "Rust": "#dea584",
-    "JavaScript": "#f1e05a",
-    "TypeScript": "#3178c6",
-    "Python": "#3572a5"
+    "Java": "orange",
+    "C++": "magenta",
+    "Rust": "red",
+    "Resource pack": "grey"
+  },
+  "work": {
+    "title": "my work",
+    "items": [
+      {
+        "icon": "plug",
+        "color": "orange",
+        "title": "paper plugins",
+        "text": "weapons, minigames n server cores."
+      },
+      {
+        "icon": "flask",
+        "color": "green",
+        "title": "fabric mods",
+        "text": "client-side stuff for mc, mostly pvp."
+      },
+      {
+        "icon": "wrench",
+        "color": "blue",
+        "title": "applications",
+        "text": "windows apps in rust n c++."
+      }
+    ]
   }
 }

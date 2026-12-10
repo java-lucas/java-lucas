@@ -1,0 +1,38 @@
+name: Refresh profile
+
+# Rebuilds the pictures every Monday with fresh stars, downloads, languages and a new
+# screenshot of d-smp.vip, and commits them as the profile owner.
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Pillow
+        run: python3 -m pip install --quiet pillow
+
+      - name: Build
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node tools/build.mjs --shoot
+
+      - name: Commit if anything changed
+        run: |
+          git config user.name "java-lucas"
+          git config user.email "263625967+java-lucas@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -m "Refresh stats"
+          git push

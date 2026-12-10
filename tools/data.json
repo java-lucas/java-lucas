@@ -1,0 +1,73 @@
+{
+ "at": "2026-12-10T23:08:01.149Z",
+ "repos": {
+  "d-smp": {
+   "stars": 1,
+   "pushed": "2026-11-24T08:39:08Z",
+   "langs": {
+    "Java": 615344,
+    "JavaScript": 72517,
+    "CSS": 56963,
+    "GLSL": 40192,
+    "HTML": 30117,
+    "Python": 20195,
+    "Batchfile": 1416,
+    "Shell": 1332
+   },
+   "downloads": 0,
+   "releases": []
+  },
+  "glaze": {
+   "stars": 1,
+   "pushed": "2026-12-03T17:51:05Z",
+   "langs": {
+    "Rust": 668510,
+    "HLSL": 6458,
+    "Python": 2131
+   },
+   "downloads": 12,
+   "releases": [
+    "v0.2.0",
+    "v0.1.0"
+   ]
+  },
+  "prismffa-pack": {
+   "stars": 1,
+   "pushed": "2026-11-24T08:36:27Z",
+   "langs": {},
+   "downloads": 13,
+   "releases": [
+    "pack-97c398ed",
+    "pack-82212e03",
+    "pack-252ee7af"
+   ]
+  },
+  "vanilla-macros": {
+   "stars": 0,
+   "pushed": "2026-12-09T19:37:17Z",
+   "langs": {
+    "C++": 158479,
+    "JavaScript": 151362,
+    "CSS": 59213,
+    "HTML": 24076,
+    "Batchfile": 5326,
+    "C": 647
+   },
+   "downloads": 0,
+   "releases": []
+  },
+  "ZeroWeapons": {
+   "stars": 1,
+   "pushed": "2026-11-24T19:52:13Z",
+   "langs": {
+    "Java": 157245,
+    "Shell": 2462
+   },
+   "downloads": 5,
+   "releases": [
+    "v1.1.0",
+    "v1.0.0"
+   ]
+  }
+ }
+}

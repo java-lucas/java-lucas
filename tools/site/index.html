@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<!-- Based on winchxyz.github.io/index.html (MIT, see LICENSE). The page that tools/build.mjs photographs. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>profile pictures</title>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  /* photographed parts sit on the README's own page, light or dark, so no page colour or shadows */
+  html, body { background: transparent !important; }
+  .widget, .wg { box-shadow: none !important; }
+  .sortbar, #sortsent, .end { display: none !important; }
+  html.dk .intro h1 { color: #8d96a0; }
+  html.dk .intro h1 b, html.dk .gh h2 { color: #f0f6fc; }
+  html.dk .gh h2 .n { color: #656c76; }
+  html.dk .gh p { color: #9198a1; }
+  /* the "my work" card: the site's widget surface, three columns */
+  #work { padding: 26px 32px 30px; }
+  #work h3 { margin: 0 0 20px; font-size: 22px; font-weight: 600; letter-spacing: -.02em; color: var(--t1); }
+  #work .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  #work .col { padding: 18px 20px; border-radius: 16px; background: #ffffff08; }
+  #work .col b { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 600; letter-spacing: -.015em; color: var(--t1); }
+  #work .col p { margin: 8px 0 0; font-size: 15.5px; line-height: 1.4; color: var(--t3); }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top"><a class="mark" id="mark"></a></header>
+  <section class="intro"><h1 id="headline"></h1></section>
+
+  <section class="widget" id="work"></section>
+  <div style="height:20px"></div>
+
+  <section class="widget hero" id="hero" aria-label="Everything I have built">
+    <div class="head">
+      <p class="title"><b class="big num" id="count">0</b><b class="big" id="unit"> projects</b><span class="of" id="of"></span></p>
+      <button class="rescan" id="rescan" type="button"><span class="ri"></span><span class="label">Rescan</span></button>
+    </div>
+    <p class="status" id="status" aria-live="polite">&nbsp;</p>
+    <a class="bar" id="bar" href="#hero"><canvas id="led" aria-hidden="true"></canvas></a>
+    <div class="legend" id="legend" role="list"></div>
+    <hr class="rule">
+    <div class="foot">
+      <p class="tip" id="tip"></p>
+      <button class="btn" id="act" type="button"></button>
+    </div>
+  </section>
+
+  <div id="sortsent" aria-hidden="true"></div>
+  <div class="sortbar" id="sortbar">
+    <div class="seg" id="seg" role="radiogroup">
+      <button type="button" role="radio" aria-checked="true" data-v="category">Category</button>
+      <button type="button" role="radio" aria-checked="false" data-v="stars">Stars</button>
+      <button type="button" role="radio" aria-checked="false" data-v="language">Language</button>
+    </div>
+  </div>
+  <main id="groups"></main>
+  <footer class="end"></footer>
+</div>
+<script src="assets/winch.js"></script>
+<script>
+  /* texts that the original page writes into its HTML */
+  document.getElementById('mark').textContent = WINCH.handle;
+  document.getElementById('headline').innerHTML = WINCH.headline;
+  document.getElementById('act').textContent = WINCH.act || '';
+</script>
+<script src="assets/led.js"></script>
+<script src="assets/icons.js"></script>
+<script>
+  /* the "my work" card, from WINCH.work */
+  if (WINCH.work) document.getElementById('work').innerHTML = '<h3>' + WINCH.work.title + '</h3><div class="cols">' +
+    WINCH.work.items.map(w => '<div class="col"><b>' + ICON.cat(w.icon, w.color, 22) + w.title + '</b><p>' + w.text + '</p></div>').join('') + '</div>';
+</script>
+<script src="assets/site.js"></script>
+</body>
+</html>
