@@ -1,0 +1,69 @@
+{
+  "_about": "Everything the profile README shows. Edit this, then run: node tools/build.mjs",
+  "username": "java-lucas",
+  "lead": "I make mc plugins n packs.",
+  "rest": "Paper plugins for PvP servers, PvP tools for Windows, and things that run on the GPU.",
+  "links": [
+    { "label": "All repositories", "href": "https://github.com/{u}?tab=repositories&type=source" }
+  ],
+  "sections": [
+    {
+      "id": "plugins",
+      "title": "Plugins",
+      "line": "Paper 1.21.11 plugins for PvP and SMP servers.",
+      "color": "#ff8a3d",
+      "icon": "block",
+      "items": [
+        {
+          "id": "zeroweapons",
+          "name": "ZeroWeapons",
+          "repo": "ZeroWeapons",
+          "short": "Custom swords, axes and bows with abilities.",
+          "lang": "Java",
+          "preview": "art:weapon"
+        },
+        {
+          "id": "d-smp",
+          "name": "d-smp",
+          "repo": "d-smp",
+          "short": "Team battle royale core: shrinking zone, kits, bot.",
+          "lang": "Java",
+          "preview": "art:zone"
+        }
+      ]
+    },
+    {
+      "id": "apps",
+      "title": "Apps",
+      "line": "Desktop tools for Windows.",
+      "color": "#4aa8ff",
+      "icon": "window",
+      "items": [
+        {
+          "id": "vanilla-macros",
+          "name": "vanilla-macros",
+          "repo": "vanilla-macros",
+          "short": "Minecraft PvP macro app with a modern UI.",
+          "lang": "C++",
+          "preview": "shots/vanilla-macros.png"
+        },
+        {
+          "id": "glaze",
+          "name": "glaze",
+          "repo": "glaze",
+          "short": "Screen recorder in Rust, liquid-glass UI, GPU encoding.",
+          "lang": "Rust",
+          "preview": "art:glass"
+        }
+      ]
+    }
+  ],
+  "langColors": {
+    "Java": "#e0913a",
+    "C++": "#f34b7d",
+    "Rust": "#dea584",
+    "JavaScript": "#f1e05a",
+    "TypeScript": "#3178c6",
+    "Python": "#3572a5"
+  }
+}
