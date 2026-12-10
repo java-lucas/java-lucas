@@ -62,6 +62,42 @@ export async function openBrowser(chromePath, profileDir, { linux = false } = {}
       return buf;
     },
   };
+  /* run the next page on a virtual clock: timers, animation frames, performance.now, Date.now and
+     CSS animations only move when page.step(ms) says so, and Math.random is seeded. So a recording
+     has every frame exactly on time, however slow the screenshots are. */
+  page.freezeClock = () => send('Page.addScriptToEvaluateOnNewDocument', { source: `(() => {
+    let now = 0, id = 0, timers = [], rafs = [], seed = 20261211;
+    const T0 = Date.now();
+    performance.now = () => now;
+    Date.now = () => T0 + now;
+    Math.random = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
+    window.setTimeout = (fn, ms, ...a) => { const i = ++id; timers.push({ i, t: now + Math.max(0, +ms || 0), fn: () => fn(...a) }); return i; };
+    window.setInterval = (fn, ms, ...a) => { const i = ++id, ev = Math.max(1, +ms || 1);
+      const tick = () => { timers.push({ i, t: now + ev, fn: tick }); fn(...a); }; timers.push({ i, t: now + ev, fn: tick }); return i; };
+    window.clearTimeout = window.clearInterval = i => { timers = timers.filter(x => x.i !== i); };
+    window.requestAnimationFrame = fn => { const i = ++id; rafs.push({ i, fn }); return i; };
+    window.cancelAnimationFrame = i => { rafs = rafs.filter(x => x.i !== i); };
+    window.__step = async ms => {
+      const end = now + ms;
+      for (;;) {
+        timers.sort((a, b) => a.t - b.t);
+        if (!timers.length || timers[0].t > end) break;
+        const t = timers.shift(); now = t.t;
+        try { t.fn(); } catch (e) { console.error(e); }
+        await Promise.resolve();
+      }
+      now = end;
+      const due = rafs; rafs = [];
+      for (const r of due) { try { r.fn(now); } catch (e) { console.error(e); } }
+      await Promise.resolve();
+      for (const a of document.getAnimations()) {
+        if (a.__t0 == null) { a.__t0 = now - ms; a.pause(); }
+        a.currentTime = now - a.__t0;
+      }
+      return now;
+    };
+  })();` });
+  page.step = ms => page.eval(`window.__step(${ms})`);
   /* record the viewport as Chrome paints it, for ms milliseconds; frames are written to dir as JPEG.
      Returns [{ file, t }] with t in seconds, Chrome's own frame time. */
   page.record = async (dir, ms) => {

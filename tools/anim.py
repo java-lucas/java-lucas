@@ -32,9 +32,11 @@ for p, ms in rows:
         r = round(radius * (im.width / crop[2] if crop else 1))
         ImageDraw.Draw(mask).rounded_rectangle((0, 0, im.width - 1, im.height - 1), r, fill=255)
         im.putalpha(mask)
+    if im.width > 1400:
+        im = im.resize((1400, round(im.height * 1400 / im.width)), Image.LANCZOS)
     frames.append(im)
     durations.append(ms)
 durations = [max(20, int(d)) for d in durations]
 frames[0].save(out, save_all=True, append_images=frames[1:], duration=durations, loop=0,
-               quality=78, method=4, minimize_size=True, allow_mixed=True)
+               quality=72, method=3)
 print(f"{out}: {len(frames)} frames, {sum(durations) / 1000:.1f}s")

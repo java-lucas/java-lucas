@@ -154,17 +154,24 @@ try {
 
   /* the site page at the site's own width: record the widget from the moment the fonts are in (the scan
      starts then), through the scan and the glint that ends it, as Chrome paints it */
-  const VW = 1264;
+  const VW = 1264, FPS = 30, SECONDS = 7.4, HOLD = 2600;
   await page.size(VW, 1000, 2);
+  await page.freezeClock();
   await page.goto(pathToFileURL(path.join(SITE, 'index.html')).href);
   await page.eval('document.fonts.ready.then(() => true)');
   const box = await page.rect('#hero');
-  const rec = await page.record(WORK, 7600);
-  if (rec.length < 20) throw new Error(`only ${rec.length} frames recorded`);
-  const list = rec.map((r, i) => `${r.file}\t${i + 1 < rec.length ? (rec[i + 1].t - r.t) * 1000 : 1600}`).join('\n');
+  const frames = [];
+  for (let i = 0; i < FPS * SECONDS; i++) {
+    await page.step(1000 / FPS);
+    const f = path.join(WORK, `hero-${String(i).padStart(4, '0')}.png`);
+    await page.shot('#hero', f);
+    frames.push(f);
+  }
+  /* each picture is already cropped to the widget, so anim.py only rounds the corners */
+  const list = frames.map((f, i) => `${f}\t${i + 1 < frames.length ? 1000 / FPS : HOLD}`).join('\n');
   fs.writeFileSync(path.join(WORK, 'frames.txt'), list);
   console.log(execFileSync(PY, ['-I', path.join(TOOLS, 'anim.py'), path.join(ASSETS, 'hero.webp'), path.join(WORK, 'frames.txt'),
-    [box.x, box.y, box.width, box.height, VW].join(','), '24', '22'], { encoding: 'utf8' }).trim());
+    [0, 0, box.width, box.height, box.width].join(','), '0', '22'], { encoding: 'utf8' }).trim());
   await page.size(VW, 3000, 2);
 
   /* everything else is a still: show the cards and their pictures without the arrival animation */
@@ -211,8 +218,8 @@ for (const s of P.sections) {
   for (let i = 0; i < rest.length; i += 2) rows.push(`<tr>${rest.slice(i, i + 2).map(it => `<td width="50%" valign="top">${tile(it)}</td>`).join('')}</tr>`);
   const ids = items.map(([id]) => ITEMS[id]);
   parts.push('', '<br>', '', themed(`s-${s.id}`, `${s.title}. ${s.line}`), '', '<table>', ...rows, '</table>', '',
-    `<sub>code: ${ids.map(it => `<a href="https://github.com/${U}/${it.repo}">${esc(it.name)}</a>`).join(' &nbsp;·&nbsp; ')}</sub>`);
+    `<sub>Code: ${ids.map(it => `<a href="https://github.com/${U}/${it.repo}">${esc(it.name)}</a>`).join(' &nbsp;·&nbsp; ')}</sub>`);
 }
-parts.push('', '<br>', '', `<sub>stars n downloads pull from github every monday (last ${day(D.at)}). widget + cards run on <a href="https://github.com/winchxyz/winchxyz.github.io">winchxyz.github.io</a>'s code (MIT).</sub>`, '');
+parts.push('', '<br>', '', `<sub>Stars and downloads update automaticaly every Monday (last update ${day(D.at)}). The widget and cards are based on <a href="https://github.com/winchxyz/winchxyz.github.io">winchxyz.github.io</a> (MIT).</sub>`, '');
 fs.writeFileSync(path.join(ROOT, 'README.md'), parts.join('\n'), 'utf8');
 console.log(`README.md written, ${fs.readdirSync(ASSETS).length} pictures, ${allRepos.length} repos, ${totStars} stars, ${totDl} downloads`);

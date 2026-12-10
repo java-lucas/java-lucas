@@ -5,34 +5,34 @@
     "cudalol",
     "Tierlist-bot"
   ],
-  "lead": "i make mc plugins n packs.",
-  "rest": "paper plugins, a br server and its pack. plus some windows stuff in rust n c++ when im bored of java.",
+  "lead": "I make Minecraft plugins and resource packs.",
+  "rest": "Mostly Paper stuff for my own servers, plus a few Windows apps in Rust and C++.",
   "tip": {
     "icon": "pad",
     "color": "orange",
-    "text": "d-smp.vip is up. squad br on java 1.21.11, hop on."
+    "text": "d-smp.vip is online on Java 1.21.11. Come play."
   },
-  "act": "ip: d-smp.vip",
+  "act": "Play d-smp.vip",
   "links": [
     {
       "label": "d-smp.vip",
       "href": "https://d-smp.vip"
     },
     {
-      "label": "tiktok @captaincudamc",
+      "label": "TikTok",
       "href": "https://www.tiktok.com/@captaincudamc"
     },
     {
-      "label": "all repos",
+      "label": "All repos",
       "href": "https://github.com/{u}?tab=repositories&type=source"
     }
   ],
   "sections": [
     {
       "id": "mc",
-      "title": "minecraft",
-      "line": "paper 1.21.11 plugins, a br server and the pack that goes with it.",
-      "note": "plugins, a br server and its pack.",
+      "title": "Minecraft",
+      "line": "Plugins for Paper 1.21.11, the server they run on and its resource pack.",
+      "note": "Plugins, a server and its pack.",
       "color": "orange",
       "icon": "pad",
       "bento": [
@@ -52,9 +52,9 @@
     },
     {
       "id": "tools",
-      "title": "windows stuff",
-      "line": "a clipping tool in rust and a pvp macro app in c++.",
-      "note": "a clipper in rust, macros in c++.",
+      "title": "Windows apps",
+      "line": "A screen recorder written in Rust and a macro app in C++.",
+      "note": "A recorder and a macro app.",
       "color": "blue",
       "icon": "wrench",
       "bento": [
@@ -74,37 +74,37 @@
       "name": "d-smp",
       "repo": "d-smp",
       "live": "https://d-smp.vip",
-      "short": "squad br for java.",
-      "line": "the core behind d-smp.vip. ghast drop, glide in, loot fast, last squad standing before the zone eats you.",
+      "short": "Squad battle royale for Java Edition.",
+      "line": "The plugin that runs d-smp.vip. You drop in from a ghast, loot what you can and try to be the last squad alive when the zone closes in.",
       "preview": "shots/dsmp-site.png"
     },
     "zeroweapons": {
       "name": "ZeroWeapons",
       "repo": "ZeroWeapons",
-      "short": "11 weapons, all with abilities.",
-      "line": "custom swords, axes n bows for paper 1.21.11. every ability got its own particles and display entities.",
+      "short": "11 custom weapons with abilitys.",
+      "line": "Swords, axes and bows for Paper 1.21.11. Each ability has it's own particle effects, built with display entities.",
       "preview": "art:roster"
     },
     "prismffa-pack": {
       "name": "prismffa-pack",
       "repo": "prismffa-pack",
-      "short": "the prismffa pack.",
-      "line": "gets built with every plugin update and auto-downloads when you join.",
+      "short": "Resource pack for PrismFFA.",
+      "line": "Gets built with every plugin release and downloads automatically when you join.",
       "lang": "Resource pack",
       "preview": "art:pack"
     },
     "glaze": {
       "name": "glaze",
       "repo": "glaze",
-      "short": "clipping but its liquid glass.",
-      "line": "native windows recorder in rust. replay buffer up to 240fps, per-app audio, motion blur, tiktok export n trimming.",
+      "short": "Screen recorder and clipper.",
+      "line": "Native recorder for Windows, written in Rust. Replay buffer up to 240 FPS, per-app audio, motion blur, trimming and TikTok export.",
       "preview": "shots/glaze-glaze.webp"
     },
     "vanilla-macros": {
       "name": "vanilla-macros",
       "repo": "vanilla-macros",
-      "short": "pvp macros, one exe.",
-      "line": "crystal, anchor, mace n cart macros with a clean ui. fork of goldenmacro by c4xy.",
+      "short": "PvP macros in a single exe.",
+      "line": "Crystal, anchor, mace and cart macros with a clean UI. Forked from GoldenMacro by c4xy.",
       "preview": "shots/vanilla-macros.png"
     }
   },
@@ -149,25 +149,25 @@
     "Resource pack": "grey"
   },
   "work": {
-    "title": "my work",
+    "title": "What I work on",
     "items": [
       {
         "icon": "plug",
         "color": "orange",
-        "title": "paper plugins",
-        "text": "weapons, minigames n server cores."
+        "title": "Paper plugins",
+        "text": "Custom weapons, gamemodes and server cores."
       },
       {
         "icon": "flask",
         "color": "green",
-        "title": "fabric mods",
-        "text": "client-side stuff for mc, mostly pvp."
+        "title": "Fabric mods",
+        "text": "Client side mods, mostly for PvP."
       },
       {
         "icon": "wrench",
         "color": "blue",
-        "title": "applications",
-        "text": "windows apps in rust n c++."
+        "title": "Applications",
+        "text": "Windows tools written in Rust and C++."
       }
     ]
   }
