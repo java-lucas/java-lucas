@@ -15,10 +15,6 @@
   "act": "Play d-smp.vip",
   "links": [
     {
-      "label": "d-smp.vip",
-      "href": "https://d-smp.vip"
-    },
-    {
       "label": "TikTok",
       "href": "https://www.tiktok.com/@captaincudamc"
     },
@@ -73,7 +69,6 @@
     "d-smp": {
       "name": "d-smp",
       "repo": "d-smp",
-      "live": "https://d-smp.vip",
       "short": "Squad battle royale for Java Edition.",
       "line": "The plugin that runs d-smp.vip. You drop in from a ghast, loot what you can and try to be the last squad alive when the zone closes in.",
       "preview": "shots/dsmp-site.png"

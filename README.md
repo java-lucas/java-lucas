@@ -1,6 +1,6 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/head-dark.png"><img src="assets/head-light.png" alt="I make Minecraft plugins and resource packs. Mostly Paper stuff for my own servers, plus a few Windows apps in Rust and C++." width="100%"></picture>
 
-<p><a href="https://d-smp.vip">d-smp.vip</a> &nbsp;·&nbsp; <a href="https://www.tiktok.com/@captaincudamc">TikTok</a> &nbsp;·&nbsp; <a href="https://github.com/java-lucas?tab=repositories&amp;type=source">All repos</a></p>
+<p><a href="https://www.tiktok.com/@captaincudamc">TikTok</a> &nbsp;·&nbsp; <a href="https://github.com/java-lucas?tab=repositories&amp;type=source">All repos</a></p>
 
 <img src="assets/work.png" alt="What I work on: Paper plugins, Fabric mods, Applications" width="100%">
 
@@ -11,7 +11,7 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/s-mc-dark.png"><img src="assets/s-mc-light.png" alt="Minecraft. Plugins for Paper 1.21.11, the server they run on and its resource pack." width="100%"></picture>
 
 <table>
-<tr><td width="50%" rowspan="2" valign="top"><a href="https://d-smp.vip"><img src="assets/d-smp.png" alt="d-smp, 1 stars: The plugin that runs d-smp.vip. You drop in from a ghast, loot what you can and try to be the last squad alive when the zone closes in." width="100%"></a></td><td width="50%" valign="top"><a href="https://github.com/java-lucas/ZeroWeapons"><img src="assets/zeroweapons.png" alt="ZeroWeapons, 1 stars: Swords, axes and bows for Paper 1.21.11. Each ability has it's own particle effects, built with display entities." width="100%"></a></td></tr>
+<tr><td width="50%" rowspan="2" valign="top"><a href="https://github.com/java-lucas/d-smp"><img src="assets/d-smp.png" alt="d-smp, 1 stars: The plugin that runs d-smp.vip. You drop in from a ghast, loot what you can and try to be the last squad alive when the zone closes in." width="100%"></a></td><td width="50%" valign="top"><a href="https://github.com/java-lucas/ZeroWeapons"><img src="assets/zeroweapons.png" alt="ZeroWeapons, 1 stars: Swords, axes and bows for Paper 1.21.11. Each ability has it's own particle effects, built with display entities." width="100%"></a></td></tr>
 <tr><td valign="top"><a href="https://github.com/java-lucas/prismffa-pack"><img src="assets/prismffa-pack.png" alt="prismffa-pack, 1 stars: Gets built with every plugin release and downloads automatically when you join." width="100%"></a></td></tr>
 </table>
 
